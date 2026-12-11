@@ -285,7 +285,7 @@ th {
 }
 
 /* Content this guide added on top of a sourced list (e.g. Cleanroom's on the 1.12.2 page).
-   Rows and cells get a tint; paragraphs get a side bar; "Added" tags label them in text. */
+   Added table rows get a tint and side bar; "Added" tags label them in text. */
 .added-tag {
   display: inline-block;
   padding: 0 0.35em;
@@ -299,19 +299,8 @@ th {
   white-space: nowrap;
 }
 
-p.added {
-  max-width: var(--text-width);
-  padding-left: 0.75rem;
-  border-left: 4px solid var(--ours);
-}
-
-td.added,
 tr.added > td {
   background: color-mix(in srgb, var(--ours) 12%, transparent);
-}
-
-th.added {
-  box-shadow: inset 0 -3px 0 var(--ours);
 }
 
 tr.added > td:first-child {
