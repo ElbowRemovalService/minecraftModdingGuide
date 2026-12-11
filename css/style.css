@@ -22,6 +22,7 @@
   --link:    #7fc0ea;  /* links */
   --code:    #262e2a;  /* code background */
   --bad:     #e07a6f;  /* broken / error accent */
+  --ours:    #c39be6;  /* content this guide added to a sourced list */
 
   /* Page widths: the whole site, and the line length for running text */
   --site-width: 110rem;
@@ -46,6 +47,7 @@
   --link:    #1f6591;
   --code:    #e1e5dc;
   --bad:     #b3412f;
+  --ours:    #74459f;
   --slot:    #d3d8cc;
   --slot-hi: #fbfcf8;
   --slot-lo: #8f988b;
@@ -280,6 +282,40 @@ td {
 
 th {
   background: var(--slot);
+}
+
+/* Content this guide added on top of a sourced list (e.g. Cleanroom's on the 1.12.2 page).
+   Rows and cells get a tint; paragraphs get a side bar; "Added" tags label them in text. */
+.added-tag {
+  display: inline-block;
+  padding: 0 0.35em;
+  border: 1px solid var(--ours);
+  border-radius: 3px;
+  color: var(--ours);
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+
+p.added {
+  max-width: var(--text-width);
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--ours);
+}
+
+td.added,
+tr.added > td {
+  background: color-mix(in srgb, var(--ours) 12%, transparent);
+}
+
+th.added {
+  box-shadow: inset 0 -3px 0 var(--ours);
+}
+
+tr.added > td:first-child {
+  box-shadow: inset 4px 0 0 var(--ours);
 }
 
 
