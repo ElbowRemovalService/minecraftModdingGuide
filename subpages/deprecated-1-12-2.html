@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deprecated and broken mods: 1.12.2 | Minecraft Mods User Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Minecraft Mods Guide</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="launchers.html">Launchers</a>
+      <a href="versions.html">Versions</a>
+      <a href="loaders.html">Loaders</a>
+      <a href="mods.html">Mods</a>
+      <a href="shaders.html">Visuals</a>
+      <a href="multiplayer.html">Multiplayer</a>
+    </nav>
+    <button class="theme-toggle" type="button">Light mode</button>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <nav aria-label="Guide sections">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+        </ul>
+        <h2>1. Launcher</h2>
+        <ul>
+          <li><a href="launchers.html">Choosing a launcher</a></li>
+        </ul>
+        <h2>2. Minecraft version</h2>
+        <ul>
+          <li><a href="versions.html">Choosing a version</a></li>
+        </ul>
+        <h2>3. Modloader</h2>
+        <ul>
+          <li><a href="loaders.html">Choosing a modloader</a></li>
+          <li><a href="forge.html">Forge</a></li>
+          <li><a href="fabric.html">Fabric</a></li>
+          <li><a href="neoforge.html">NeoForge</a></li>
+          <li><a href="quilt.html">Quilt</a></li>
+          <li><a href="cleanroom.html">Cleanroom</a></li>
+        </ul>
+        <h2>4. Mods and compatibility</h2>
+        <ul>
+          <li><a href="mods.html">Where to get mods</a></li>
+          <li><a href="mod-index.html">Compatibility search</a></li>
+          <li><a href="deprecated-mods.html">Deprecated and broken mods</a>
+            <ul>
+              <li><a href="deprecated-1-21.html">1.21.x</a></li>
+              <li><a href="deprecated-1-20.html">1.20.x</a></li>
+              <li><a href="deprecated-1-19.html">1.19.x</a></li>
+              <li><a href="deprecated-1-18.html">1.18.x</a></li>
+              <li><a href="deprecated-1-16-5.html">1.16.5</a></li>
+              <li><a href="deprecated-1-12-2.html" aria-current="page">1.12.2</a></li>
+              <li><a href="deprecated-1-7-10.html">1.7.10</a></li>
+            </ul>
+          </li>
+          <li><a href="modpacks.html">Major modpacks</a></li>
+          <li><a href="troubleshooting.html">Crashes and fixes</a></li>
+        </ul>
+        <h2>5. Visuals</h2>
+        <ul>
+          <li><a href="resource-packs.html">Resource packs</a></li>
+          <li><a href="shaders.html">Shaders</a></li>
+        </ul>
+        <h2>6. Multiplayer</h2>
+        <ul>
+          <li><a href="multiplayer.html">Multiplayer methods</a></li>
+          <li><a href="server-setup.html">Setting up a server</a></li>
+        </ul>
+        <h2>Other</h2>
+        <ul>
+          <li><a href="bedrock.html">Bedrock Edition</a></li>
+          <li><a href="page-template.html">Page template</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main>
+      <h1>Deprecated and broken mods: 1.12.2</h1>
+      <p class="lede">What to remove, replace, or add before building a 1.12.2 modpack on Forge or Cleanroom.</p>
+
+      <div class="note">
+        <strong>Cleanroom:</strong> most of this page comes from Cleanroom's official <a href="https://cleanroommc.com/wiki/end-user-guide/preparing-your-modpack">Preparing Your Modpack</a> list, which is the most complete source for 1.12.2. It also applies to plain Forge except where a row says <em>Cleanroom only</em>. To learn about the loader itself, see <a href="cleanroom.html">Cleanroom</a>.
+      </div>
+
+      <h2>Overview</h2>
+      <p>1.12.2 has a large, active community that keeps forks of abandoned mods updated.
+        Many popular mods have a better-maintained version, and some no longer work with
+        modern performance mods or with Cleanroom. Check every mod against the tables below.
+        See <a href="deprecated-mods.html">Deprecated and broken mods</a> for what the status labels mean.</p>
+      <div class="note">
+        <strong>Shortcut:</strong> the <em>BareBones Template (Cleanroom)</em> modpack on CurseForge includes PackCompanion, which scans your mod list and reports the mods on this page.
+      </div>
+
+      <h2>Incompatible and problematic mods</h2>
+      <p>Mods that crash, conflict with each other, or cause bugs.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod(s)</th>
+              <th>Problem</th>
+              <th>Fix</th>
+              <th>Applies to</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AdvancedShader</td>
+              <td>Patches the game's bytecode in a way Cleanroom can't handle</td>
+              <td>Remove</td>
+              <td>Cleanroom only</td>
+            </tr>
+            <tr>
+              <td>Essential</td>
+              <td>Runs, but causes many problems</td>
+              <td>Use Lan UPNP (direct) or E4MC Retro (relay)</td>
+              <td>Cleanroom only</td>
+            </tr>
+            <tr>
+              <td>FoamFix</td>
+              <td>Outdated; prone to problems on Cleanroom</td>
+              <td>Use VintageFix</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+            <tr>
+              <td>Mouse Tweaks</td>
+              <td>Outdated; prone to problems</td>
+              <td>Use Mouse Tweaks Unofficial</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+            <tr>
+              <td>Phosphor</td>
+              <td>Incompatible</td>
+              <td>Use Alfheim Lighting Engine or Hesperus</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+            <tr>
+              <td>Polyfrost mods</td>
+              <td>Problems waiting on official fixes</td>
+              <td>None yet</td>
+              <td>Cleanroom only</td>
+            </tr>
+            <tr>
+              <td>Raw Input</td>
+              <td>Already built into Cleanroom</td>
+              <td>Remove</td>
+              <td>Cleanroom only</td>
+            </tr>
+            <tr>
+              <td>Secret Rooms</td>
+              <td>Its update checker causes problems</td>
+              <td>Turn off the update checker in its config</td>
+              <td>Cleanroom only</td>
+            </tr>
+            <tr>
+              <td>SerializationIsBad</td>
+              <td>Not needed: modern Java fixes the same vulnerability</td>
+              <td>Remove</td>
+              <td>Cleanroom only</td>
+            </tr>
+            <tr>
+              <td>TexFix, VanillaFix</td>
+              <td>Merged into Chibi</td>
+              <td>Use Chibi</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+            <tr>
+              <td>Sound Physics</td>
+              <td>Incompatible core patching</td>
+              <td>Use Sound Physics Remixin</td>
+              <td>Cleanroom only</td>
+            </tr>
+            <tr>
+              <td>Custom Loading Screen</td>
+              <td>Incompatible with Cleanroom's newer GSON library</td>
+              <td>Use the fixed build linked from Cleanroom's page</td>
+              <td>Cleanroom only</td>
+            </tr>
+            <tr>
+              <td>UltimateStack</td>
+              <td>Incompatible core patching</td>
+              <td>Use StackUp!</td>
+              <td>Cleanroom only</td>
+            </tr>
+            <tr>
+              <td>The One Probe</td>
+              <td>Unmaintained</td>
+              <td>Use The One Probe Community Edition</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+            <tr>
+              <td>Baubles</td>
+              <td>Unmaintained</td>
+              <td>Use BaublesEX or Bubbles</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+            <tr>
+              <td>Shadowfacts' Forgelin</td>
+              <td>Unmaintained</td>
+              <td>Use Forgelin-Continuous</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+            <tr>
+              <td>Aether II</td>
+              <td>Bundles Phosphor, which breaks Alfheim and Hesperus</td>
+              <td>Use Aether II: Phosphor Not Included</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+            <tr>
+              <td>Better Foliage / RLFoliage</td>
+              <td>Heavy on performance; conflicts with VintageFix</td>
+              <td>Remove</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+            <tr>
+              <td>Multithreaded Noise</td>
+              <td>Known to cause crashes</td>
+              <td>Remove</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+            <tr>
+              <td>Tough Expansion</td>
+              <td>Has a remote code execution exploit</td>
+              <td>Use Survival Tools</td>
+              <td>Forge and Cleanroom</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Performance mods</h2>
+      <p>The most important performance and memory mods for 1.12.2:</p>
+      <ul>
+        <li><strong>Chibi</strong>: large optimizations aimed at 1.12.2. Replaces NormalASM and its forks.</li>
+        <li><strong>VintageFix</strong>: faster loading and lower memory use. Replaces FoamFix.</li>
+        <li><strong>Universal Tweaks</strong>: a community collection of bug fixes and tweaks. It replaces many smaller mods, including ones not listed here.</li>
+        <li><strong>Stellar Core</strong>: bug fixes and performance improvements for many mods.</li>
+        <li><strong>Gnetum</strong>: spreads HUD updates over several frames. May have bugs.</li>
+        <li><strong>Fixeroo</strong>: bug fixes and XP orb optimizations. Replaces Clumps.</li>
+        <li><strong>Alfheim Lighting Engine</strong>: faster lighting engine that fixes many lighting bugs. Replaces Phosphor.</li>
+      </ul>
+
+      <h2>Rendering mods</h2>
+      <p>Pick one renderer:</p>
+      <ul>
+        <li><strong>OptiFine</strong>: pair it with OptiNotFine. May raise memory use and loading time.</li>
+        <li><strong>Celeritas</strong>: Sodium-based renderer with lower memory use. <em>Cleanroom only.</em> If you use Chibi, it needs Chibi 5.30 or newer.</li>
+        <li><strong>Nothirium</strong>: lower memory use. Also needs Naughthirium.</li>
+      </ul>
+      <p>Which is fastest depends on your graphics card. In Cleanroom's stress test of a large base:</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Graphics</th>
+              <th>Fastest to slowest</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NVIDIA</td>
+              <td>Nothirium, OptiFine, Celeritas</td>
+            </tr>
+            <tr>
+              <td>AMD</td>
+              <td>Celeritas, OptiFine, Nothirium</td>
+            </tr>
+            <tr>
+              <td>Intel integrated</td>
+              <td>Nothirium, OptiFine, Celeritas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Results vary with hardware and drivers, so try all three.</p>
+
+      <h2>MCreator and AI-generated mods</h2>
+      <p>Avoid 1.12.2 mods made with MCreator: MCreator no longer supports 1.12.2, and these mods
+        are often buggy. Avoid mods generated entirely by AI for the same reason.</p>
+
+      <h2>Superseded mods</h2>
+      <div class="note">
+        <strong>Note:</strong> superseded mods are not always broken. There is simply a better-maintained fork or replacement. Forks not listed here may add bugs of their own. If a replacement causes problems with your other mods, go back to the original.
+      </div>
+
+      <h3>Library mods</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Status</th>
+              <th>Why</th>
+              <th>Use instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Baubles</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Bubbles</td>
+            </tr>
+            <tr>
+              <td>Custom Mob Spawner</td>
+              <td>Broken</td>
+              <td>Breaks mob spawns from other mods</td>
+              <td>Remove. For higher spawn caps, use Universal Tweaks.</td>
+            </tr>
+            <tr>
+              <td>Forgelin</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Forgelin-Continuous</td>
+            </tr>
+            <tr>
+              <td>LibrarianLib</td>
+              <td>Deprecated</td>
+              <td>Doesn't work correctly with Forgelin-Continuous</td>
+              <td>LibrarianLib-Continuous (may break Wizardry Animations)</td>
+            </tr>
+            <tr>
+              <td>MixinBootstrap</td>
+              <td>Obsolete</td>
+              <td>Not needed with the latest MixinBooter</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>Mixin 0.7-0.8 Compatibility</td>
+              <td>Obsolete</td>
+              <td>Not needed with the latest MixinBooter</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>OpenModsLib</td>
+              <td>Obsolete</td>
+              <td>Merged into OpenBlocks Reopened</td>
+              <td>OpenBlocks Reopened</td>
+            </tr>
+            <tr>
+              <td>Patchouli</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Patchouli ROFL Edition</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Content mods</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Status</th>
+              <th>Why</th>
+              <th>Use instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AcademyCraft</td>
+              <td>Deprecated</td>
+              <td>Abandoned</td>
+              <td>AcademyCraft UES</td>
+            </tr>
+            <tr>
+              <td>Advanced Rocketry</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Advanced Rocketry - Reworked</td>
+            </tr>
+            <tr>
+              <td>Aetherworks, Aetherium Ashen Armor</td>
+              <td>Deprecated</td>
+              <td>Outdated or merged</td>
+              <td>Aetherworks Unofficial Extended Life</td>
+            </tr>
+            <tr>
+              <td>Alchemistry</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Alchemistry - Redox</td>
+            </tr>
+            <tr>
+              <td>Applied Energistics 2</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>AE2 Unofficial Extended Life</td>
+            </tr>
+            <tr>
+              <td>Avaritia 1.1x / Kedition</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Avaritia 1.1x Unofficial Extended Life</td>
+            </tr>
+            <tr>
+              <td>Better Questing, Quest Book, Triggerer, Standard Expansion</td>
+              <td>Deprecated</td>
+              <td>Outdated or merged</td>
+              <td>Better Questing Unofficial</td>
+            </tr>
+            <tr>
+              <td>Binnie's Mods</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Binnie's Mods Patched</td>
+            </tr>
+            <tr>
+              <td>BitHop</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>QBitHop</td>
+            </tr>
+            <tr>
+              <td>Bloodmoon, Nyx, Nyx: RotN Edition, Xyn</td>
+              <td>Deprecated</td>
+              <td>Outdated; performance problems</td>
+              <td>Hyxcate</td>
+            </tr>
+            <tr>
+              <td>Classic Bars</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Classic Bars Legacy</td>
+            </tr>
+            <tr>
+              <td>Crimson Revelations</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>New Crimson Revelations</td>
+            </tr>
+            <tr>
+              <td>Davinci's Vessels</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Valkyrien Skies</td>
+            </tr>
+            <tr>
+              <td>Deadly Monsters</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Deadly Monsters Patched</td>
+            </tr>
+            <tr>
+              <td>Dynamic Trees</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Dramatic Trees</td>
+            </tr>
+            <tr>
+              <td>Earthworks</td>
+              <td>Deprecated</td>
+              <td>Abandoned</td>
+              <td>Earthworks Unofficial Extended Life</td>
+            </tr>
+            <tr>
+              <td>Embers / Embers Rekindled</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Embers Unofficial Extended Life</td>
+            </tr>
+            <tr>
+              <td>Engineered Golems, Expanded Arcanum, Rustic Thaumaturgy</td>
+              <td>Obsolete</td>
+              <td>Merged</td>
+              <td>Congrega Mystica</td>
+            </tr>
+            <tr>
+              <td>Mekanism</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Mekanism-CE-Unofficial or Mekanism Community Edition</td>
+            </tr>
+            <tr>
+              <td>MmmMmmMmmMmm (Target Dummy) 2.0.0+</td>
+              <td>Broken</td>
+              <td>Rewrite is less stable</td>
+              <td>MmmMmmMmmMmm 1.14</td>
+            </tr>
+            <tr>
+              <td>Mo' Creatures</td>
+              <td>Broken</td>
+              <td>Outdated; game-breaking bugs; needs Custom Mob Spawner</td>
+              <td>Mo' Creatures Extended</td>
+            </tr>
+            <tr>
+              <td>Modular Machinery</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Modular Machinery: Community Edition</td>
+            </tr>
+            <tr>
+              <td>MrCrayfish's Furniture Mod (Legacy)</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>MrCrayfish's Furniture Mod Rebuilt</td>
+            </tr>
+            <tr>
+              <td>Mutant Beasts</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Mutant Creatures Legacy</td>
+            </tr>
+            <tr>
+              <td>Natura</td>
+              <td>Deprecated</td>
+              <td>Outdated; hurts performance</td>
+              <td>Natura Legacy</td>
+            </tr>
+            <tr>
+              <td>Nature's Aura</td>
+              <td>Deprecated</td>
+              <td>Outdated; hurts performance</td>
+              <td>Nature's Aura Simplified</td>
+            </tr>
+            <tr>
+              <td>Oh The Biomes You'll Go / Biomes You'll Go Fixed</td>
+              <td>Broken</td>
+              <td>Made with MCreator; many bugs</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>OpenBlocks</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>OpenBlocks Reopened</td>
+            </tr>
+            <tr>
+              <td>Pillar</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Pillar Patched</td>
+            </tr>
+            <tr>
+              <td>Railcraft (release)</td>
+              <td>Deprecated</td>
+              <td>Abandoned; the beta has more fixes</td>
+              <td>Railcraft Beta</td>
+            </tr>
+            <tr>
+              <td>Random Things</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Quantum Things</td>
+            </tr>
+            <tr>
+              <td>RPGLoot</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>RPGLoot Patched</td>
+            </tr>
+            <tr>
+              <td>Seared Ladder (Backport)</td>
+              <td>Obsolete</td>
+              <td>Merged</td>
+              <td>Tinkers' Antique</td>
+            </tr>
+            <tr>
+              <td>Soot</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Soot Unofficial Extended Life</td>
+            </tr>
+            <tr>
+              <td>Soul Shards Respawn</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Soul Shards Respawn Patched</td>
+            </tr>
+            <tr>
+              <td>Straw Golem</td>
+              <td>Deprecated</td>
+              <td>Outdated; no longer on CurseForge</td>
+              <td>Straw Golem Unofficial Extended Life</td>
+            </tr>
+            <tr>
+              <td>Techguns</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Techguns-CE</td>
+            </tr>
+            <tr>
+              <td>Thaumic Wonders / Thaumic Konders</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Thaumic Wonders Unofficial</td>
+            </tr>
+            <tr>
+              <td>Thicc Entities</td>
+              <td>Broken</td>
+              <td>Outdated; crashes with Aqua Acrobatics</td>
+              <td>Entifier</td>
+            </tr>
+            <tr>
+              <td>Tinkers' Arsenal</td>
+              <td>Deprecated</td>
+              <td>Outdated; no longer on CurseForge</td>
+              <td>Tinkers' Arsenal Reloaded</td>
+            </tr>
+            <tr>
+              <td>Tinkers' Construct</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Tinkers' Antique</td>
+            </tr>
+            <tr>
+              <td>Twilight Forest</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Twilight Forest: Deforestation Edition</td>
+            </tr>
+            <tr>
+              <td>Wizardry (latest)</td>
+              <td>Broken</td>
+              <td>Latest version causes incompatibilities</td>
+              <td>Wizardry 0.11.1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Performance mods</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Status</th>
+              <th>Why</th>
+              <th>Use instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>!!Pigium - Performance</td>
+              <td>Broken</td>
+              <td>Not a real performance mod; made as bait for a YouTube video</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>Better Biome Blend / Betterer Biome Blender</td>
+              <td>Obsolete</td>
+              <td>No meaningful gain</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>BetterFPS</td>
+              <td>Broken</td>
+              <td>Outdated; breaks core game features</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>Clumps</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Fixeroo</td>
+            </tr>
+            <tr>
+              <td>Farsight</td>
+              <td>Broken</td>
+              <td>Does almost nothing; caches chunks forever, which may use more memory</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>FastFurnace</td>
+              <td>Obsolete</td>
+              <td>Merged</td>
+              <td>Chibi</td>
+            </tr>
+            <tr>
+              <td>FastWorkbench</td>
+              <td>Obsolete</td>
+              <td>Merged</td>
+              <td>Universal Tweaks</td>
+            </tr>
+            <tr>
+              <td>NormalASM, FermiumASM, BlahajASM</td>
+              <td>Deprecated</td>
+              <td>Outdated forks of Chibi</td>
+              <td>Chibi</td>
+            </tr>
+            <tr>
+              <td>FPS Boost, GPU Tape</td>
+              <td>Broken</td>
+              <td>No benefit</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>Neonium, Relictium</td>
+              <td>Deprecated</td>
+              <td>Outdated Vintagium forks</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>Performant</td>
+              <td>Broken</td>
+              <td>Empty jar</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>Redirectionor</td>
+              <td>Obsolete</td>
+              <td>No real benefit</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>Spark / Spark Unforged</td>
+              <td>Deprecated</td>
+              <td>Outdated, or missing features</td>
+              <td>Flare</td>
+            </tr>
+            <tr>
+              <td>Surge</td>
+              <td>Obsolete</td>
+              <td>No gain; features moved to Universal Tweaks</td>
+              <td>Universal Tweaks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Quality-of-life mods</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Status</th>
+              <th>Why</th>
+              <th>Use instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AppleSkin</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>LemonSkin</td>
+            </tr>
+            <tr>
+              <td>AttributeFix, NetherPortalFix</td>
+              <td>Obsolete</td>
+              <td>Merged</td>
+              <td>Universal Tweaks</td>
+            </tr>
+            <tr>
+              <td>Bed Patch, Born in a Barn</td>
+              <td>Obsolete</td>
+              <td>Fix already in Forge and Cleanroom</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>Crafting Tweaks</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Crafting Tweaks Unofficial</td>
+            </tr>
+            <tr>
+              <td>DupeFix Project</td>
+              <td>Broken</td>
+              <td>Incompatible with MixinBooter</td>
+              <td>Universal Tweaks</td>
+            </tr>
+            <tr>
+              <td>Eigencraft Unofficial Patch / MUP</td>
+              <td>Obsolete</td>
+              <td>Fixes moved to Universal Tweaks; lighting parts incompatible</td>
+              <td>Universal Tweaks, plus Alfheim or Hesperus for lighting</td>
+            </tr>
+            <tr>
+              <td>Fireproof Items</td>
+              <td>Deprecated</td>
+              <td>Better implementation exists</td>
+              <td>Future Fireproof</td>
+            </tr>
+            <tr>
+              <td>Hot or Not</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Hot or Not Plus</td>
+            </tr>
+            <tr>
+              <td>Immersive Craft</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Immersive Craft Patched</td>
+            </tr>
+            <tr>
+              <td>Just Enough Characters</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Had Enough Characters</td>
+            </tr>
+            <tr>
+              <td>JustEnoughIDs / NotEnoughIDs</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>RoughlyEnoughIDs</td>
+            </tr>
+            <tr>
+              <td>Just Enough Items (JEI)</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>HadEnoughItems (HEI)</td>
+            </tr>
+            <tr>
+              <td>MiniEffects</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>MiniEffects-Legacy Extended Life</td>
+            </tr>
+            <tr>
+              <td>Mod Director</td>
+              <td>Deprecated</td>
+              <td>Outdated; no longer on CurseForge</td>
+              <td>FileDirector</td>
+            </tr>
+            <tr>
+              <td>Paintings ++</td>
+              <td>Deprecated</td>
+              <td>Complicated to set up</td>
+              <td>JSON Paintings and Painting Selection GUI</td>
+            </tr>
+            <tr>
+              <td>RandomPatches, RandomTweaks</td>
+              <td>Broken</td>
+              <td>Crash with some mods</td>
+              <td>Universal Tweaks</td>
+            </tr>
+            <tr>
+              <td>SmoothFont</td>
+              <td>Broken</td>
+              <td>Breaks some mods</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>Thaumic Fixes, ThaumTweaks</td>
+              <td>Broken</td>
+              <td>Overwrite Thaumcraft code and conflict with other mods</td>
+              <td>Thaumcraft Fix and ThaumicTweaker</td>
+            </tr>
+            <tr>
+              <td>Thaumic Meme</td>
+              <td>Obsolete</td>
+              <td>ThaumicTweaker has a similar feature</td>
+              <td>ThaumicTweaker</td>
+            </tr>
+            <tr>
+              <td>Tinker's JEI</td>
+              <td>Obsolete</td>
+              <td>Tinkers' Antique already supports JEI</td>
+              <td>Tinkers' Antique</td>
+            </tr>
+            <tr>
+              <td>Tips</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>AnotherTips</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Worth adding</h2>
+      <p>Fix or add-on mods to install alongside certain mods.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>If you use</th>
+              <th>Why</th>
+              <th>Add</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AtomicStryker's Battle Towers</td>
+              <td>Many bugs</td>
+              <td>Battle Towers Fixes</td>
+            </tr>
+            <tr>
+              <td>Balkon's WeaponMod: Legacy</td>
+              <td>Little integration with other mods</td>
+              <td>Balkon's Expansion</td>
+            </tr>
+            <tr>
+              <td>HadEnoughItems (HEI)</td>
+              <td>Some mods' interfaces overlap HEI's</td>
+              <td>JEI Area Fixer</td>
+            </tr>
+            <tr>
+              <td>IC2 Experimental</td>
+              <td>Many bugs</td>
+              <td>IC2 Patcher</td>
+            </tr>
+            <tr>
+              <td>Industrial Foregoing</td>
+              <td>Many bugs</td>
+              <td>IFPatcher</td>
+            </tr>
+            <tr>
+              <td>Just Enough Resources</td>
+              <td>Little integration with other mods</td>
+              <td>Just Enough Magiculture</td>
+            </tr>
+            <tr>
+              <td>Mowzie's Mobs</td>
+              <td>Optional Baubles integration</td>
+              <td>Mowzie's Mobs' Baubles (needs the latest Mowzie's Mobs beta)</td>
+            </tr>
+            <tr>
+              <td>Patchouli ROFL Edition</td>
+              <td>Extra integration and quality of life</td>
+              <td>Patchouli Books</td>
+            </tr>
+            <tr>
+              <td>Railcraft</td>
+              <td>Many bugs</td>
+              <td>Railway Depot Worker</td>
+            </tr>
+            <tr>
+              <td>Thaumcraft 6</td>
+              <td>Bugs and little integration with other mods</td>
+              <td>Thaumcraft Fix and ThaumicTweaker (and Congrega Mystica for more integration)</td>
+            </tr>
+            <tr>
+              <td>VoxelMap</td>
+              <td>Many bugs</td>
+              <td>VoxelMap Fixes</td>
+            </tr>
+            <tr>
+              <td>Witchery: Resurrected</td>
+              <td>Not usable on its own</td>
+              <td>Witchery: Companion</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Cleanroom-only replacements</h2>
+      <p>These replacements need Cleanroom or modern Java and will not work on plain Forge.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Status</th>
+              <th>Why</th>
+              <th>Use instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Blockcraftery</td>
+              <td>Deprecated</td>
+              <td>Outdated; several bugs</td>
+              <td>Blockcraftery: Refurbished</td>
+            </tr>
+            <tr>
+              <td>CodeChicken Lib</td>
+              <td>Deprecated</td>
+              <td>Outdated; several bugs</td>
+              <td>CodeChicken Lib CRE</td>
+            </tr>
+            <tr>
+              <td>Charset</td>
+              <td>Deprecated</td>
+              <td>Outdated; several bugs</td>
+              <td>Charset CRE</td>
+            </tr>
+            <tr>
+              <td>Emojicord</td>
+              <td>Deprecated</td>
+              <td>Outdated; several bugs</td>
+              <td>Goslingcord (version 2.0.0 still runs on Forge)</td>
+            </tr>
+            <tr>
+              <td>GeckoLib 3</td>
+              <td>Deprecated</td>
+              <td>Outdated; several bugs</td>
+              <td>SauriaLib (works with mods that need GeckoLib)</td>
+            </tr>
+            <tr>
+              <td>RandomPortals</td>
+              <td>Broken</td>
+              <td>Doesn't work on Cleanroom; needs RandomPatches</td>
+              <td>Clean Portals</td>
+            </tr>
+            <tr>
+              <td>Sound Filters / Sound Filters Continued</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Sound Physics Remixin (version 1.1.15 or older still runs on Forge)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://cleanroommc.com/wiki/end-user-guide/preparing-your-modpack">CleanroomMC wiki: Preparing Your Modpack</a></li>
+      </ul>
+    </main>
+  </div>
+
+  <footer>
+    Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang AB.
+  </footer>
+</body>
+</html>

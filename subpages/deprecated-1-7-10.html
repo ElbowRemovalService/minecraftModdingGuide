@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deprecated and broken mods: 1.7.10 | Minecraft Mods User Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Minecraft Mods Guide</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="launchers.html">Launchers</a>
+      <a href="versions.html">Versions</a>
+      <a href="loaders.html">Loaders</a>
+      <a href="mods.html">Mods</a>
+      <a href="shaders.html">Visuals</a>
+      <a href="multiplayer.html">Multiplayer</a>
+    </nav>
+    <button class="theme-toggle" type="button">Light mode</button>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <nav aria-label="Guide sections">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+        </ul>
+        <h2>1. Launcher</h2>
+        <ul>
+          <li><a href="launchers.html">Choosing a launcher</a></li>
+        </ul>
+        <h2>2. Minecraft version</h2>
+        <ul>
+          <li><a href="versions.html">Choosing a version</a></li>
+        </ul>
+        <h2>3. Modloader</h2>
+        <ul>
+          <li><a href="loaders.html">Choosing a modloader</a></li>
+          <li><a href="forge.html">Forge</a></li>
+          <li><a href="fabric.html">Fabric</a></li>
+          <li><a href="neoforge.html">NeoForge</a></li>
+          <li><a href="quilt.html">Quilt</a></li>
+          <li><a href="cleanroom.html">Cleanroom</a></li>
+        </ul>
+        <h2>4. Mods and compatibility</h2>
+        <ul>
+          <li><a href="mods.html">Where to get mods</a></li>
+          <li><a href="mod-index.html">Compatibility search</a></li>
+          <li><a href="deprecated-mods.html">Deprecated and broken mods</a>
+            <ul>
+              <li><a href="deprecated-1-21.html">1.21.x</a></li>
+              <li><a href="deprecated-1-20.html">1.20.x</a></li>
+              <li><a href="deprecated-1-19.html">1.19.x</a></li>
+              <li><a href="deprecated-1-18.html">1.18.x</a></li>
+              <li><a href="deprecated-1-16-5.html">1.16.5</a></li>
+              <li><a href="deprecated-1-12-2.html">1.12.2</a></li>
+              <li><a href="deprecated-1-7-10.html" aria-current="page">1.7.10</a></li>
+            </ul>
+          </li>
+          <li><a href="modpacks.html">Major modpacks</a></li>
+          <li><a href="troubleshooting.html">Crashes and fixes</a></li>
+        </ul>
+        <h2>5. Visuals</h2>
+        <ul>
+          <li><a href="resource-packs.html">Resource packs</a></li>
+          <li><a href="shaders.html">Shaders</a></li>
+        </ul>
+        <h2>6. Multiplayer</h2>
+        <ul>
+          <li><a href="multiplayer.html">Multiplayer methods</a></li>
+          <li><a href="server-setup.html">Setting up a server</a></li>
+        </ul>
+        <h2>Other</h2>
+        <ul>
+          <li><a href="bedrock.html">Bedrock Edition</a></li>
+          <li><a href="page-template.html">Page template</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main>
+      <h1>Deprecated and broken mods: 1.7.10</h1>
+      <p class="lede">What to remove, replace, or add before building a 1.7.10 Forge modpack.</p>
+
+      <div class="note">
+        <strong>Coming from 1.12.2?</strong> This page follows the layout of Cleanroom's <a href="https://cleanroommc.com/wiki/end-user-guide/preparing-your-modpack">Preparing Your Modpack</a> list. 1.7.10 has no loader like <a href="cleanroom.html">Cleanroom</a>. The closest thing is plain Forge plus the mods in <a href="#base">A modern 1.7.10 base</a> below.
+      </div>
+
+      <h2>Overview</h2>
+      <p>1.7.10 is over ten years old, and many of its best-known mods were abandoned years ago.
+        Community groups, mostly the GT New Horizons (GTNH) team, keep forks of them alive with bug fixes
+        and support for modern Java. Before building a pack, check every mod against the tables below.
+        See <a href="deprecated-mods.html">Deprecated and broken mods</a> for what the status labels mean.</p>
+      <div class="note warn">
+        <strong>GTNH forks:</strong> most work outside the GTNH modpack, but not all. The GTNH Thaumic Tinkerer and CraftTweaker forks need other GTNH mods. Read a fork's page before using it outside GTNH.
+      </div>
+
+      <h2 id="base">A modern 1.7.10 base</h2>
+      <p>These mods let 1.7.10 run on current Java and fix many long-standing bugs. Most of the replacements on this page expect them.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>What it does</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/GTNewHorizons/lwjgl3ify">lwjgl3ify</a></td>
+              <td>Runs 1.7.10 on LWJGL 3 and Java 17 or newer (Java 21 and 25 reported working)</td>
+              <td>Needs UniMixins. No official list of incompatible mods; most packs work.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/LegacyModdingMC/UniMixins">UniMixins</a></td>
+              <td>Mixin loader</td>
+              <td>Replaces every other 1.7.10 Mixin loader. Keep Grimoire only if a mod requires it.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/GTNewHorizons/Hodgepodge">Hodgepodge</a></td>
+              <td>Large set of bug fixes, including Java 17+ patches for closed-source mods</td>
+              <td>Its default settings are tuned for GTNH.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/embeddedt/ArchaicFix">ArchaicFix</a></td>
+              <td>Bug fixes</td>
+              <td>Does not support Crucible or Thermos servers.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/GTNewHorizons/GTNHLib">GTNHLib</a></td>
+              <td>Library</td>
+              <td>Needed by Angelica, AE2 Unofficial and other GTNH forks.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/makamys/CoreTweaks">CoreTweaks</a></td>
+              <td>Load-time and other fixes</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Incompatible and problematic mods</h2>
+      <p>Mods that crash, conflict with each other, or cause visual or gameplay bugs.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod(s)</th>
+              <th>Problem</th>
+              <th>Fix</th>
+              <th>Mod versions tested</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OptiFine</td>
+              <td>Closed source and patches the game invasively. D6 does not run on Java 17 to 20. Conflicts with FastCraft depending on version.</td>
+              <td>Use Angelica</td>
+              <td>Reported (GTNH wiki)</td>
+            </tr>
+            <tr>
+              <td>FastCraft</td>
+              <td>Closed source and invasive. 1.23 conflicts with OptiFine shaders and is reported not to work with lwjgl3ify.</td>
+              <td>Remove; use Angelica or FalseTweaks</td>
+              <td>Reported (GTNH wiki, lwjgl3ify issue #77)</td>
+            </tr>
+            <tr>
+              <td>BetterFps</td>
+              <td>Causes problems in many mods, including Et Futurum Requiem</td>
+              <td>Remove</td>
+              <td>Reported (makamys list)</td>
+            </tr>
+            <tr>
+              <td>NoFog + Angelica</td>
+              <td>Breaks Angelica's culling: only the chunk you stand in renders</td>
+              <td>Remove NoFog</td>
+              <td>Reported (GTNH wiki)</td>
+            </tr>
+            <tr>
+              <td>Blur (tterrag) + Fisk's Superheroes</td>
+              <td>Glitched blur behind menus and inventories. Cause not confirmed: Fisk's ships its own shaders, and Angelica was also installed.</td>
+              <td>Remove Blur. For menu blur, use Angelica's built-in blur or try BlurLegacy (not tested).</td>
+              <td>Blur 1.0.1, Fisk's Superheroes 2.4.0, Angelica 2.2.51</td>
+            </tr>
+            <tr>
+              <td>Blur (tterrag) + Angelica</td>
+              <td>Crash when opening the inventory or pause menu (shader compile error)</td>
+              <td>Remove Blur; use Angelica's built-in menu blur</td>
+              <td>Blur 1.0.1, Angelica 2.2.36 (<a href="https://github.com/GTNewHorizons/Angelica/issues/2288">Angelica #2288</a>)</td>
+            </tr>
+            <tr>
+              <td>ProjectE + Fisk's Superheroes</td>
+              <td>The step assist from Fisk's super speed stops working. ProjectE resets the player's step height for its own step-assist gear.</td>
+              <td>No known fix. Accept it, or drop one of the two mods.</td>
+              <td>ProjectE PE1.10.1, Fisk's Superheroes 2.4.0</td>
+            </tr>
+            <tr>
+              <td>NonUpdate</td>
+              <td>Breaks mods that download files on first launch (Et Futurum Requiem, FalsePatternLib)</td>
+              <td>Disable it for the first launch, or remove it</td>
+              <td>Reported (makamys list)</td>
+            </tr>
+            <tr>
+              <td>LoadingProgressBar</td>
+              <td>Incompatible with BugTorch's <code>skipInitialWorldChunkLoad</code> option and with Aether II</td>
+              <td>Use one or the other</td>
+              <td>Reported (makamys list)</td>
+            </tr>
+            <tr>
+              <td>Gilded Games Util (needed by Aether II)</td>
+              <td>Its threaded lighting breaks FastCraft, ArchaicFix and Et Futurum Requiem</td>
+              <td>Use Gilded Games Util – Fix</td>
+              <td>Reported (Legacy Modding wiki)</td>
+            </tr>
+            <tr>
+              <td>OptimizationsAndTweaks</td>
+              <td>Reported to conflict with ArchaicFix and to make mob movement choppy</td>
+              <td>Avoid</td>
+              <td>Reported (makamys list)</td>
+            </tr>
+            <tr>
+              <td>Mods that need LiteLoader</td>
+              <td>LiteLoader does not run on Java 17 or newer</td>
+              <td>Use <a href="https://github.com/Midnight145/LiteloaderLoader">LiteloaderLoader</a></td>
+              <td>Reported (GTNH wiki)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Performance mods</h2>
+      <p>Start with the modern base above. These are worth adding on top:</p>
+      <ul>
+        <li><strong>CoreTweaks</strong>: faster loading and assorted fixes.</li>
+        <li><strong>EndlessIDs</strong>: raises the block, item and biome ID limits. Replaces NotEnoughIDs and Biome ID Extender.</li>
+        <li><strong>Entity Culling</strong> (tr7zw's official 1.7.10 build): skips rendering hidden entities.</li>
+        <li><strong>FoamFix</strong>: lower memory use. Also patches the log4j vulnerability (Healer is a quieter alternative for that).</li>
+        <li><strong>Spark</strong> (GTNH fork) or <strong>LagGoggles Legacy</strong>: profilers for finding lag.</li>
+      </ul>
+
+      <h2>Rendering mods</h2>
+      <p>Renderer replacements cannot be combined. Pick one of these paths:</p>
+      <ul>
+        <li><strong><a href="https://github.com/GTNewHorizons/Angelica">Angelica</a></strong> (recommended): an open-source replacement for OptiFine with a Sodium-style renderer, shader support, dynamic lights, custom fonts and an FPS limiter. Needs the modern base above. It replaces OptiFine, FastCraft, Neodymium, Dynamic Lights, Smooth Font and FPS Reducer.</li>
+        <li><strong>FalseTweaks</strong>: rendering tweaks (formerly Triangulator). An alternative to Angelica; do not use both. If the world is invisible with lwjgl3ify, turn off its texture optimizations.</li>
+        <li><strong>OptiFine + FastCraft</strong> (old setups without lwjgl3ify only): use OptiFine D6 with FastCraft 1.23 (no shaders, faster), or OptiFine E7 with FastCraft 1.25 (shaders).</li>
+      </ul>
+
+      <h2>Superseded mods</h2>
+      <div class="note">
+        <strong>Note:</strong> superseded mods are not always broken. There is simply a better-maintained fork or replacement. Forks not listed here may add bugs of their own.
+      </div>
+
+      <h3>Library mods</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Status</th>
+              <th>Why</th>
+              <th>Use instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SpongeMixins, MixinBooterLegacy, GasStation, GTNHMixins, Mixingasm</td>
+              <td>Obsolete</td>
+              <td>Separate Mixin loaders that conflict with each other</td>
+              <td>UniMixins (includes all of them)</td>
+            </tr>
+            <tr>
+              <td>CodeChickenCore / CodeChickenLib</td>
+              <td>Deprecated</td>
+              <td>Outdated. Many modern mods need the forks.</td>
+              <td>CodeChickenCore / CodeChickenLib Unofficial (GTNH). The CodeChickenCore fork needs NotEnoughItems (GTNH).</td>
+            </tr>
+            <tr>
+              <td>AppleCore</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>AppleCore Unofficial (GTNH)</td>
+            </tr>
+            <tr>
+              <td>LunatriusCore</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>LunatriusCore (GTNH)</td>
+            </tr>
+            <tr>
+              <td>NotEnoughIDs, Biome ID Extender</td>
+              <td>Deprecated</td>
+              <td>Replaced</td>
+              <td>EndlessIDs</td>
+            </tr>
+            <tr>
+              <td>FTB Library</td>
+              <td>Obsolete</td>
+              <td>Only needed by FTB Utilities</td>
+              <td>Not needed after switching to ServerUtilities</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Content mods</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Status</th>
+              <th>Why</th>
+              <th>Use instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Applied Energistics 2</td>
+              <td>Deprecated</td>
+              <td>Abandoned and buggy</td>
+              <td>AE2 Unofficial (GTNH fork). Needs GTNHLib.</td>
+            </tr>
+            <tr>
+              <td>Ender IO</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Ender IO (GTNH fork), or EnderIO Unofficial</td>
+            </tr>
+            <tr>
+              <td>Et Futurum</td>
+              <td>Deprecated</td>
+              <td>Abandoned</td>
+              <td>Et Futurum Requiem</td>
+            </tr>
+            <tr>
+              <td>Ascribe, Backlytra, Back in Slime, ASMC, Damage Tilt, UpToDateMod</td>
+              <td>Obsolete</td>
+              <td>Features included in Et Futurum Requiem</td>
+              <td>Et Futurum Requiem</td>
+            </tr>
+            <tr>
+              <td>Waystones</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td><a href="https://modrinth.com/mod/waystones-x">Waystones-X</a> (bug fixes, list sorting and filtering, renaming, pinned waystones)</td>
+            </tr>
+            <tr>
+              <td>Baubles</td>
+              <td>Deprecated</td>
+              <td>Fixed set of slots</td>
+              <td>Baubles Expanded (4 to 20 slots, works with Baubles add-ons)</td>
+            </tr>
+            <tr>
+              <td>Mine &amp; Blade: Battlegear 2</td>
+              <td>Deprecated</td>
+              <td>Old dual wielding</td>
+              <td>Backhand (works like the modern offhand)</td>
+            </tr>
+            <tr>
+              <td>Mekanism</td>
+              <td>Deprecated</td>
+              <td>Abandoned</td>
+              <td>Mekanism Community Edition</td>
+            </tr>
+            <tr>
+              <td>Twilight Forest</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Twilight Forest (GTNH fork)</td>
+            </tr>
+            <tr>
+              <td>Botania</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Botania (GTNH fork)</td>
+            </tr>
+            <tr>
+              <td>Natura</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Natura (GTNH fork). Avoid the "Nature" forks.</td>
+            </tr>
+            <tr>
+              <td>Thaumic Tinkerer</td>
+              <td>Deprecated</td>
+              <td>Outdated. The GTNH fork needs other GTNH mods.</td>
+              <td>DrParadox's fork (runs outside GTNH)</td>
+            </tr>
+            <tr>
+              <td>Thaumic Exploration</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Thaumic Exploration (GTNH fork)</td>
+            </tr>
+            <tr>
+              <td>Steve's Factory Manager, Steve's Addons</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>GTNH forks</td>
+            </tr>
+            <tr>
+              <td>Schematica</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Schematica (GTNH fork). Needs LunatriusCore (GTNH).</td>
+            </tr>
+            <tr>
+              <td>Spice of Life</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Spice of Life – Carrot Edition – Unofficial (GTNH)</td>
+            </tr>
+            <tr>
+              <td>Mo' Creatures</td>
+              <td>Deprecated</td>
+              <td>Abandoned</td>
+              <td>jss2a98aj's fork, or Mo' Creatures Continuation</td>
+            </tr>
+            <tr>
+              <td>Ars Magica 2</td>
+              <td>Deprecated</td>
+              <td>Abandoned</td>
+              <td>Ars Magica 2.5</td>
+            </tr>
+            <tr>
+              <td>Ancient Warfare 2</td>
+              <td>Deprecated</td>
+              <td>Replaced</td>
+              <td>Ancient Warfare 3</td>
+            </tr>
+            <tr>
+              <td>Flan's Mod</td>
+              <td>Deprecated</td>
+              <td>Unstable</td>
+              <td>Flan's Mod Ultimate Stability Edition</td>
+            </tr>
+            <tr>
+              <td>Electrical Age</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Electrical Age (jrddunbr edition)</td>
+            </tr>
+            <tr>
+              <td>littleMaidMob</td>
+              <td>Broken</td>
+              <td>Doesn't work with Mixin</td>
+              <td>littleMaidMobEnhanced</td>
+            </tr>
+            <tr>
+              <td>GregGen</td>
+              <td>Deprecated</td>
+              <td>Needs GregTech 6</td>
+              <td>GregGen (de-Gregged fork)</td>
+            </tr>
+            <tr>
+              <td>Mob Hives Mod</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Hives Refreshed</td>
+            </tr>
+            <tr>
+              <td>Ships Mod</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Cuchaz Ships Unofficial</td>
+            </tr>
+            <tr>
+              <td>Dragon Mounts, ExtraBiomesXL, Forbidden Magic, Cutting Edge</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>jss2a98aj's forks (Cutting Edge needs jss's Baubles fork)</td>
+            </tr>
+            <tr>
+              <td>Ex Nihilo, Antique Atlas, SignPosts, KoRIN Regions, WTFCaveBiomes</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>LegacyModdingMC forks</td>
+            </tr>
+            <tr>
+              <td>Smart Moving, PlayerAPI, JustAnotherSpawner</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>makamys's forks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Performance mods</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Status</th>
+              <th>Why</th>
+              <th>Use instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OptiFine, FastCraft, Neodymium</td>
+              <td>Deprecated</td>
+              <td>Closed source or replaced</td>
+              <td>Angelica</td>
+            </tr>
+            <tr>
+              <td>Dynamic Lights</td>
+              <td>Obsolete</td>
+              <td>Causes NEI bugs; built into Angelica</td>
+              <td>Angelica</td>
+            </tr>
+            <tr>
+              <td>FPS Reducer</td>
+              <td>Obsolete</td>
+              <td>Built into Angelica</td>
+              <td>Angelica</td>
+            </tr>
+            <tr>
+              <td>AnimFix</td>
+              <td>Obsolete</td>
+              <td>Merged</td>
+              <td>FalseTweaks or Angelica</td>
+            </tr>
+            <tr>
+              <td>ArchaicFix before 0.7.0 (rendering tweaks)</td>
+              <td>Obsolete</td>
+              <td>Moved out of ArchaicFix</td>
+              <td>FalseTweaks or Angelica</td>
+            </tr>
+            <tr>
+              <td>CoFHTweaks</td>
+              <td>Obsolete</td>
+              <td>Partly merged</td>
+              <td>ArchaicFix</td>
+            </tr>
+            <tr>
+              <td>backport5160</td>
+              <td>Obsolete</td>
+              <td>Merged</td>
+              <td>CoreTweaks</td>
+            </tr>
+            <tr>
+              <td>TcpNoDelayMod</td>
+              <td>Obsolete</td>
+              <td>Merged</td>
+              <td>CoreTweaks or Hodgepodge</td>
+            </tr>
+            <tr>
+              <td>Entity Culling Unofficial</td>
+              <td>Obsolete</td>
+              <td>An official 1.7.10 build now exists</td>
+              <td>Entity Culling (tr7zw)</td>
+            </tr>
+            <tr>
+              <td>Spark (original 1.7.10 build)</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>Spark (GTNH fork), or LagGoggles Legacy</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Quality-of-life mods</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mod</th>
+              <th>Status</th>
+              <th>Why</th>
+              <th>Use instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NotEnoughItems</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>NotEnoughItems (GTNH fork), with JEI-style tabs and bookmarks</td>
+            </tr>
+            <tr>
+              <td>Waila</td>
+              <td>Deprecated</td>
+              <td>Keybind bug, outdated</td>
+              <td>Waila (GTNH fork)</td>
+            </tr>
+            <tr>
+              <td>FTB Utilities</td>
+              <td>Deprecated</td>
+              <td>Replaced in GTNH 2.6.0</td>
+              <td>ServerUtilities. It migrates FTB Utilities data automatically.</td>
+            </tr>
+            <tr>
+              <td>Smooth Font</td>
+              <td>Obsolete</td>
+              <td>Built into Angelica</td>
+              <td>Angelica's custom fonts</td>
+            </tr>
+            <tr>
+              <td>Sound Filters</td>
+              <td>Broken</td>
+              <td>Does not work on Java 17 or newer</td>
+              <td>Sound-Physics (mist475's fork)</td>
+            </tr>
+            <tr>
+              <td>InGameInfoXML</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>InfoHUD</td>
+            </tr>
+            <tr>
+              <td>Big Chat History</td>
+              <td>Obsolete</td>
+              <td>Built into Hodgepodge</td>
+              <td>Hodgepodge (8191-line chat history)</td>
+            </tr>
+            <tr>
+              <td>CleanView</td>
+              <td>Obsolete</td>
+              <td>Partly built into Hodgepodge</td>
+              <td>Hodgepodge <code>hidePotionParticlesFromSelf</code></td>
+            </tr>
+            <tr>
+              <td>ClientFixer</td>
+              <td>Deprecated</td>
+              <td>Unfixed bugs</td>
+              <td>FontFix</td>
+            </tr>
+            <tr>
+              <td>Dynamic Surroundings</td>
+              <td>Deprecated</td>
+              <td>Outdated; conflicts with The Lord of the Rings mod</td>
+              <td>Dynamic Surroundings (mist475's fork)</td>
+            </tr>
+            <tr>
+              <td>Better Rain, Presence Footsteps, Aurora Rubealis</td>
+              <td>Obsolete</td>
+              <td>Included in Dynamic Surroundings</td>
+              <td>Dynamic Surroundings</td>
+            </tr>
+            <tr>
+              <td>TabbyChat</td>
+              <td>Deprecated</td>
+              <td>Outdated</td>
+              <td>TabbyChat Unofficial</td>
+            </tr>
+            <tr>
+              <td>MAtmos</td>
+              <td>Deprecated</td>
+              <td>Bugs</td>
+              <td>makamys's fork</td>
+            </tr>
+            <tr>
+              <td>CraftPresence</td>
+              <td>Deprecated</td>
+              <td>Bugs</td>
+              <td>CraftPresence (GTNH fork)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Worth adding</h2>
+      <p>Fix or add-on mods to install alongside certain mods.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>If you use</th>
+              <th>Why</th>
+              <th>Add</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fisk's Superheroes</td>
+              <td>Fisk's needs the Nashorn JavaScript engine, which was removed from Java 15 and newer</td>
+              <td>Fix Fisk and Nashorn</td>
+            </tr>
+            <tr>
+              <td>Aether II</td>
+              <td>Its library's threaded lighting breaks other mods</td>
+              <td>Gilded Games Util – Fix (instead of Gilded Games Util)</td>
+            </tr>
+            <tr>
+              <td>LiteLoader mods on Java 17+</td>
+              <td>LiteLoader does not load otherwise</td>
+              <td>LiteloaderLoader</td>
+            </tr>
+            <tr>
+              <td>Fullscreen Windowed on Java 17+</td>
+              <td>Needs a setting change to work</td>
+              <td>Set <code>B:borderless=true</code> in <code>lwjgl3ify.cfg</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Backports from newer versions</h2>
+      <p>Mods from later versions ported to 1.7.10, worth knowing about:</p>
+      <ul>
+        <li><strong>Et Futurum Requiem</strong>: blocks, items and features from newer vanilla versions.</li>
+        <li><strong>Serene Seasons</strong> (DarkShadow44's backport): use the GitHub builds; the CurseForge version is no longer updated.</li>
+        <li><strong>LagGoggles Legacy</strong>, <strong>Super Sound Muffler Legacy</strong>, <strong>Sound Physics</strong>, <strong>Nutrition</strong> (GTNH) and <strong>Eyes in the Shadows</strong>.</li>
+        <li><strong>Distant Horizons</strong> (GTNH port): level-of-detail terrain. Experimental.</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://gist.github.com/makamys/7cb74cd71d93a4332d2891db2624e17c">makamys: List of "Essential" 1.7.10 Mods</a></li>
+        <li><a href="https://legacymoddingmc.github.io/wiki/list-of-1.7.10-mod-forks/">Legacy Modding Wiki: List of 1.7.10 Mod Forks</a></li>
+        <li><a href="https://wiki.gtnewhorizons.com/wiki/Additional_Mods">GT New Horizons wiki: Additional Mods</a></li>
+        <li><a href="https://github.com/GTNewHorizons/lwjgl3ify">lwjgl3ify</a> and <a href="https://github.com/GTNewHorizons/Angelica">Angelica</a> on GitHub</li>
+        <li>Entries listing mod versions under "Mod versions tested" come from our own testing.</li>
+      </ul>
+    </main>
+  </div>
+
+  <footer>
+    Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang AB.
+  </footer>
+</body>
+</html>

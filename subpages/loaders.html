@@ -53,7 +53,17 @@
         <ul>
           <li><a href="mods.html">Where to get mods</a></li>
           <li><a href="mod-index.html">Compatibility search</a></li>
-          <li><a href="deprecated-mods.html">Deprecated and broken mods</a></li>
+          <li><a href="deprecated-mods.html">Deprecated and broken mods</a>
+            <ul>
+              <li><a href="deprecated-1-21.html">1.21.x</a></li>
+              <li><a href="deprecated-1-20.html">1.20.x</a></li>
+              <li><a href="deprecated-1-19.html">1.19.x</a></li>
+              <li><a href="deprecated-1-18.html">1.18.x</a></li>
+              <li><a href="deprecated-1-16-5.html">1.16.5</a></li>
+              <li><a href="deprecated-1-12-2.html">1.12.2</a></li>
+              <li><a href="deprecated-1-7-10.html">1.7.10</a></li>
+            </ul>
+          </li>
           <li><a href="modpacks.html">Major modpacks</a></li>
           <li><a href="troubleshooting.html">Crashes and fixes</a></li>
         </ul>
@@ -78,6 +88,20 @@
       <h1>3. Choosing a modloader</h1>
       <p class="lede">The loader decides which mods you can run and how the game performs.</p>
 
+      <div class="note">
+        <strong>Short version:</strong>
+        <ul>
+          <li><strong>1.20.2 and newer:</strong> NeoForge is a straight upgrade over Forge. Forge still ships builds, but the mods are on NeoForge.</li>
+          <li><strong>1.20.1:</strong> the reverse. Use Forge. NeoForge 1.20.1 is a leftover of the fork and gets no real support.</li>
+          <li><strong>Quilt:</strong> no reason to use it over Fabric on any version unless a mod requires it. Quilt stopped updating its own libraries (QSL and Quilted Fabric API) from 26.1 on.</li>
+          <li><strong>1.12.2:</strong> Cleanroom is an upgrade over Forge if every mod in your pack runs on it. Forge is the safe fallback.</li>
+          <li><strong>Lots of content (tech, magic, kitchen-sink packs):</strong> Forge up to 1.20.1, NeoForge after.</li>
+          <li><strong>Performance, shaders, vanilla+, redstone, building:</strong> Fabric on almost every version.</li>
+        </ul>
+      </div>
+
+      <h2 id="strengths">What each loader is good at</h2>
+
       <div class="tablewrap">
         <table>
           <thead>
@@ -93,44 +117,340 @@
           <tbody>
             <tr>
               <td><a href="forge.html">Forge</a></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-            </tr>
-            <tr>
-              <td><a href="fabric.html">Fabric</a></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
+              <td>1.1 to 26.x. Builds exist for nearly every release, but after 1.20.1 few mods target it.</td>
+              <td>Almost every large mod from 1.7.10 to 1.20.1: Thaumcraft, GregTech (GTNH, CEu, CEu Modern), Mekanism, Thermal, IndustrialCraft 2, BuildCraft, Tinkers' Construct, Twilight Forest, Create, Ice and Fire, Alex's Mobs, Pixelmon.</td>
+              <td>Slower to start and heavier than Fabric. On 1.16.5 to 1.20.1 add Embeddium and Oculus (community ports of Sodium and Iris), plus ModernFix and FerriteCore.</td>
+              <td>Every launcher supports it, and most big modpacks of the 2010s and early 2020s are built on it.</td>
+              <td>You play 1.20.1 or older and want big content mods or an existing modpack.</td>
             </tr>
             <tr>
               <td><a href="neoforge.html">NeoForge</a></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
+              <td>1.20.2 to 26.x, plus snapshot builds. A 1.20.1 build exists but is not worth using.</td>
+              <td>Most large content mods from 1.20.2 on: Mekanism, Applied Energistics 2, Create 6 (1.21.1), Immersive Engineering, Ars Nouveau. The All the Mods 10/11 and FTB packs run on it.</td>
+              <td>Close to Fabric. Sodium, Iris and Lithium have official NeoForge builds from 1.21.1 on.</td>
+              <td>Works the same way as Forge. Sinytra Connector (with Forgified Fabric API) lets it run many Fabric mods, on 1.21.1 and in beta on 26.1.2.</td>
+              <td>You want content mods on 1.20.2 or newer, especially 1.21.1 and 26.1.x.</td>
             </tr>
             <tr>
-              <td><a href="quilt.html">Quilt</a></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
+              <td><a href="fabric.html">Fabric</a></td>
+              <td>1.14 to the latest release, plus snapshots. Community forks reach older versions (see <a href="#other-loaders">Other loaders</a>).</td>
+              <td>Carpet, Litematica, MiniHUD, Tweakeroo, Axiom, Flashback, Replay Mod (1.14+), C2ME, Bobby, Continuity, Spectrum, the Create Fabric port (1.20.1), the Fabulously Optimized pack.</td>
+              <td>The fastest and lightest. Sodium, Lithium and Iris come out on Fabric first.</td>
+              <td>Usually updated within days of a new Minecraft release. Most mods need Fabric API, and mods are small, so you install more of them.</td>
+              <td>You want performance, shaders, vanilla+, client tools, redstone or building, or you play the newest version or a snapshot.</td>
             </tr>
             <tr>
               <td><a href="cleanroom.html">Cleanroom</a></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
+              <td>1.12.2 only.</td>
+              <td>A few, and they matter: Celeritas (a Sodium-style renderer) and Pintonium (comprehensive shader support). It also runs most Forge 1.12.2 mods and has MixinBooter built in.</td>
+              <td>The best on 1.12.2. Modern Java (21, and 25 per the project's wiki) and LWJGL 3 improve memory use and garbage collection over Java 8, and Celeritas and Pintonium bring modern rendering and shaders.</td>
+              <td>Some old coremods break. Test your pack before you commit to it.</td>
+              <td>You play 1.12.2, especially if you want performance or shaders, and every mod in your pack works on it.</td>
             </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="by-version">Best loader for each version</h2>
+      <p>
+        Each row is a Minecraft version or range. The columns say which loader is best
+        for each kind of mod. <span class="pick">Green</span> marks the recommendation.
+        <span class="skip">Struck-through</span> loaders run on that version, but another
+        loader does the same job better.
+      </p>
+
+      <div class="tablewrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th scope="col">Version</th>
+              <th scope="col">Java</th>
+              <th scope="col">Loaders</th>
+              <th scope="col">Content: tech, magic, kitchen-sink packs</th>
+              <th scope="col">Performance and shaders</th>
+              <th scope="col">Vanilla+, QoL and client mods</th>
+              <th scope="col">Redstone, technical and building</th>
+              <th scope="col">Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="era"><th colspan="8" scope="colgroup">26.x (year-based numbers, no obfuscation)</th></tr>
+            <tr>
+              <th scope="row">26.4 snapshots</th>
+              <td>25</td>
+              <td>Fabric, NeoForge (snapshot builds)</td>
+              <td>None yet.</td>
+              <td><span class="pick">Fabric</span>, if Sodium has a build.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span>, for testing only. Few mods support snapshots.</td>
+            </tr>
+            <tr>
+              <th scope="row">26.3</th>
+              <td>25</td>
+              <td>Fabric, NeoForge, <span class="skip">Forge</span></td>
+              <td><span class="pick">NeoForge</span>, but thin. Most content mods are staying on 26.1.x for now.</td>
+              <td><span class="pick">Fabric</span>. Sodium, Iris and Lithium update here first.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span>. The latest release. Pick it for vanilla+ and performance; for content mods, use 26.1.x.</td>
+            </tr>
+            <tr>
+              <th scope="row">26.2</th>
+              <td>25</td>
+              <td>Fabric, NeoForge, <span class="skip">Forge</span></td>
+              <td><span class="pick">NeoForge</span>, but thin.</td>
+              <td><span class="pick">Fabric</span>. Sodium 0.9 added early Vulkan support here.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span>. A stepping stone: either 26.1.x or 26.3 is usually the better choice.</td>
+            </tr>
+            <tr>
+              <th scope="row">26.1 to 26.1.2</th>
+              <td>25</td>
+              <td>NeoForge, Fabric, <span class="skip">Forge</span> (64.x)</td>
+              <td><span class="pick">NeoForge</span>. The stable target for the next generation: All the Mods 11 (beta) is on 26.1.2. Late-2026 reports still list Create, Mekanism, Botania and Twilight Forest as unported, so check.</td>
+              <td>Either. Sodium, Iris and Lithium have official builds for both.</td>
+              <td><span class="pick">Fabric</span>. NeoForge plus Sinytra Connector (beta) can run some Fabric mods.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">NeoForge</span> for content, <span class="pick">Fabric</span> for everything else. Forge 26.1.2 exists, but NeoForge has the mods. Use only 26.1.2, not 26.1 or 26.1.1.</td>
+            </tr>
+
+            <tr class="era"><th colspan="8" scope="colgroup">1.21.x</th></tr>
+            <tr>
+              <th scope="row">1.21.9 to 1.21.11</th>
+              <td>21</td>
+              <td>Fabric, NeoForge, <span class="skip">Forge</span></td>
+              <td><span class="pick">NeoForge</span>, but thin. Content mods mostly skipped from 1.21.1 to 26.1.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span>. 1.21.11 is the last obfuscated release, so some Fabric mods stop there. Forge: no reason.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.21.5 to 1.21.8</th>
+              <td>21</td>
+              <td>Fabric, NeoForge, <span class="skip">Forge</span></td>
+              <td><span class="pick">NeoForge</span>, but thin.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span>. A stepping stone; choose 1.21.8 if you must be in this range.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.21.2 to 1.21.4</th>
+              <td>21</td>
+              <td>Fabric, NeoForge, <span class="skip">Forge</span></td>
+              <td><span class="pick">NeoForge</span>, but thin.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span>. Choose 1.21.4 in this range: it got the most mods.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.21 and 1.21.1</th>
+              <td>21</td>
+              <td>NeoForge, Fabric, <span class="skip">Forge</span></td>
+              <td><span class="pick">NeoForge</span>. The biggest library of current content: All the Mods 10, FTB packs, Create 6, Mekanism, Applied Energistics 2, Immersive Engineering, Ars Nouveau.</td>
+              <td>Either. Sodium, Iris and Lithium are official on both. Fabric adds C2ME and a wider set of client mods.</td>
+              <td><span class="pick">Fabric</span>. To mix both sides, NeoForge plus Sinytra Connector runs many Fabric mods.</td>
+              <td><span class="pick">Fabric</span>: Carpet, Litematica, Axiom, Flashback.</td>
+              <td><span class="pick">NeoForge</span> for content, <span class="pick">Fabric</span> for light packs. Choose 1.21.1, not 1.21. Forge 1.21.1 exists, but NeoForge is a straight upgrade. Cobblemon supports both.</td>
+            </tr>
+
+            <tr class="era"><th colspan="8" scope="colgroup">1.20.x</th></tr>
+            <tr>
+              <th scope="row">1.20.5 and 1.20.6</th>
+              <td>21</td>
+              <td>NeoForge, Fabric, <span class="skip">Forge</span></td>
+              <td><span class="pick">NeoForge</span>, but thin.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td>Avoid: a short gap between the big versions. If you must, NeoForge over Forge.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.20.2 to 1.20.4</th>
+              <td>17</td>
+              <td>NeoForge, Fabric, <span class="skip">Forge</span></td>
+              <td><span class="pick">NeoForge</span>. 1.20.4 has Mekanism and Applied Energistics 2, but little else.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td>Avoid unless a modpack needs it. If so, NeoForge over Forge (NeoForge split from Forge here).</td>
+            </tr>
+            <tr>
+              <th scope="row">1.20.1</th>
+              <td>17</td>
+              <td>Forge, Fabric, <span class="skip">NeoForge</span></td>
+              <td><span class="pick">Forge</span> (47.x). The largest modded version ever: Create, GregTech CEu Modern, Mekanism, Thermal, Alex's Mobs, Cataclysm and thousands more.</td>
+              <td><span class="pick">Fabric</span>: Sodium, Iris, Lithium. On Forge use Embeddium, Oculus and ModernFix.</td>
+              <td><span class="pick">Fabric</span>. Forge plus Sinytra Connector can run many Fabric mods.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Forge</span> for content, <span class="pick">Fabric</span> for light packs. Fabric also has the Create port and Cobblemon here. NeoForge 1.20.1 runs Forge mods but is barely maintained.</td>
+            </tr>
+
+            <tr class="era"><th colspan="8" scope="colgroup">1.17 to 1.19</th></tr>
+            <tr>
+              <th scope="row">1.19.3 and 1.19.4</th>
+              <td>17</td>
+              <td>Fabric, Forge</td>
+              <td><span class="pick">Forge</span>, but thin.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td>Avoid. Few mods were made for these versions; 1.19.2 or 1.20.1 has nearly everything.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.19.2</th>
+              <td>17</td>
+              <td>Forge, Fabric</td>
+              <td><span class="pick">Forge</span>: All the Mods 8, many Create packs.</td>
+              <td><span class="pick">Fabric</span>. On Forge use Embeddium and Oculus.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Forge</span> for content, <span class="pick">Fabric</span> otherwise. Mostly replaced by 1.20.1; play it for a specific pack.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.18.2</th>
+              <td>17</td>
+              <td>Forge, Fabric</td>
+              <td><span class="pick">Forge</span>: All the Mods 7 and many other big packs.</td>
+              <td><span class="pick">Fabric</span>. On Forge use Embeddium and Oculus.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Forge</span> for content, <span class="pick">Fabric</span> otherwise. Play it for a specific pack; 1.20.1 has more.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.17.1</th>
+              <td>16</td>
+              <td>Fabric, Forge</td>
+              <td><span class="pick">Forge</span>, but thin.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td>Avoid. Half of the Caves and Cliffs update, and few mods.</td>
+            </tr>
+
+            <tr class="era"><th colspan="8" scope="colgroup">1.13 to 1.16</th></tr>
+            <tr>
+              <th scope="row">1.16.5</th>
+              <td>8</td>
+              <td>Forge, Fabric</td>
+              <td><span class="pick">Forge</span>: All the Mods 6, Enigmatica 6, Create: Above and Beyond, Pixelmon.</td>
+              <td><span class="pick">Fabric</span>: the first Sodium and Iris versions. On Forge use Rubidium or Embeddium, and Oculus.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Forge</span>. The classic version for content between 1.12.2 and 1.20.1. Choose Fabric only for a light pack.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.14.4 and 1.15.2</th>
+              <td>8</td>
+              <td>Forge, Fabric</td>
+              <td><span class="pick">Forge</span>, but thin.</td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td><span class="pick">Fabric</span></td>
+              <td>Avoid. Both loaders were rebuilding after 1.13, and few mods were made here.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.13.2</th>
+              <td>8</td>
+              <td>Forge, Legacy Fabric, Ornithe</td>
+              <td><span class="pick">Forge</span>, but very thin. It arrived months after the release.</td>
+              <td>OptiFine</td>
+              <td>Legacy Fabric</td>
+              <td>Legacy Fabric</td>
+              <td>Avoid. Little was made for this version, and Rift is dead.</td>
+            </tr>
+
+            <tr class="era"><th colspan="8" scope="colgroup">Legacy: 1.12.2 and older</th></tr>
+            <tr>
+              <th scope="row">1.12.2</th>
+              <td>8 (Cleanroom: 21 or newer)</td>
+              <td>Forge, Cleanroom, Legacy Fabric, Ornithe</td>
+              <td><span class="pick">Cleanroom</span> or <span class="pick">Forge</span>: Thaumcraft 6, GregTech CEu (Nomifactory), IndustrialCraft 2, BuildCraft, Thermal Expansion 5, RLCraft.</td>
+              <td><span class="pick">Cleanroom</span>: modern Java, Celeritas for rendering, Pintonium for shaders, plus VintageFix and the other 1.12.2 performance mods. On Forge, shaders mean OptiFine.</td>
+              <td><span class="pick">Forge</span> or Cleanroom. Legacy Fabric has only a few mods.</td>
+              <td><span class="pick">Forge</span> or Cleanroom, with Schematica for schematics.</td>
+              <td><span class="pick">Cleanroom</span> if your pack works on it, otherwise <span class="pick">Forge</span>. The largest legacy version.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.9.4 to 1.11.2</th>
+              <td>8</td>
+              <td>Forge</td>
+              <td><span class="pick">Forge</span></td>
+              <td>OptiFine</td>
+              <td><span class="pick">Forge</span></td>
+              <td><span class="pick">Forge</span></td>
+              <td>Avoid. Almost every mod moved on to 1.12.2.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.8.9</th>
+              <td>8</td>
+              <td>Forge, Legacy Fabric, Ornithe</td>
+              <td><span class="pick">Forge</span>, but thin.</td>
+              <td>OptiFine</td>
+              <td><span class="pick">Forge</span>: PvP mods and older Hypixel SkyBlock mods.</td>
+              <td><span class="pick">Forge</span></td>
+              <td><span class="pick">Forge</span>, for PvP. Hypixel SkyBlock mods such as SkyHanni and Skyblocker now target Fabric on modern versions.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.7.10</th>
+              <td>8 (GTNH: 17 to 25)</td>
+              <td>Forge, Legacy Fabric, Ornithe</td>
+              <td><span class="pick">Forge</span>: GregTech: New Horizons, Thaumcraft 4, Witchery, Mo' Creatures, Blood Magic, Ars Magica 2.</td>
+              <td><span class="pick">Forge</span> with the GTNH stack: lwjgl3ify for modern Java, Angelica for Sodium-style rendering and shaders.</td>
+              <td><span class="pick">Forge</span></td>
+              <td><span class="pick">Forge</span></td>
+              <td><span class="pick">Forge</span>. The first golden age of modding. The GTNH tools run it on modern Java.</td>
+            </tr>
+            <tr>
+              <th scope="row">1.6.4 and older</th>
+              <td>8</td>
+              <td>Forge, Risugami's ModLoader, Legacy Fabric, Ornithe</td>
+              <td><span class="pick">Forge</span></td>
+              <td>OptiFine</td>
+              <td>Era-specific</td>
+              <td>Era-specific</td>
+              <td>Nostalgia only. Use what the original mod or pack used.</td>
+            </tr>
+            <tr>
+              <th scope="row">Beta 1.7.3</th>
+              <td>8</td>
+              <td>Babric, Ornithe, Risugami's ModLoader</td>
+              <td><span class="pick">Babric</span> with StationAPI, for new mods.</td>
+              <td><span class="pick">Babric</span></td>
+              <td><span class="pick">Babric</span></td>
+              <td><span class="pick">Babric</span></td>
+              <td><span class="pick">Babric</span> for new mods, ModLoader for the originals. It has an active community of its own.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="by-goal">Quick picks by goal</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>You want</th>
+              <th>Version</th>
+              <th>Loader</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>The biggest kitchen-sink pack</td><td>1.21.1, or 1.20.1</td><td>NeoForge (1.21.1), or Forge (1.20.1)</td></tr>
+            <tr><td>Create and its addons</td><td>1.21.1 (Create 6), or 1.20.1 (the most addons)</td><td>NeoForge on 1.21.1, Forge on 1.20.1. On Fabric, only the 1.20.1 port.</td></tr>
+            <tr><td>Maximum FPS and shaders, otherwise vanilla</td><td>Latest release</td><td>Fabric (Sodium, Iris, Lithium), or the Fabulously Optimized pack</td></tr>
+            <tr><td>Redstone and technical play</td><td>Latest release</td><td>Fabric (Carpet, Litematica, MiniHUD)</td></tr>
+            <tr><td>Building</td><td>Latest release</td><td>Fabric (Axiom, Litematica)</td></tr>
+            <tr><td>Hardcore GregTech</td><td>1.7.10, 1.12.2, or 1.20.1</td><td>Forge (GTNH), Cleanroom or Forge (GTCEu), Forge (GregTech CEu Modern)</td></tr>
+            <tr><td>Pokémon (Cobblemon)</td><td>1.21.1</td><td>Fabric or NeoForge</td></tr>
+            <tr><td>Classic packs (Thaumcraft, IC2, BuildCraft)</td><td>1.12.2, or 1.7.10</td><td>Cleanroom or Forge, or Forge with the GTNH tools</td></tr>
+            <tr><td>Old-school PvP</td><td>1.8.9</td><td>Forge</td></tr>
+            <tr><td>Fabric and Forge-style mods together</td><td>1.21.1, or 1.20.1</td><td>NeoForge or Forge, plus Sinytra Connector and Forgified Fabric API. Not every Fabric mod works.</td></tr>
+            <tr><td>To write your own mod</td><td>26.1.x or newer</td><td>NeoForge or Fabric, or both with Architectury or the MultiLoader template</td></tr>
           </tbody>
         </table>
       </div>
@@ -150,11 +470,35 @@
       <h3>Longevity and community support</h3>
       <p>Content to come.</p>
 
-      <h2>Other loaders</h2>
+      <h2 id="other-loaders">Other loaders</h2>
       <p>Older and niche loaders that no longer matter, or only matter for one version.</p>
 
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Loader or tool</th>
+              <th>Versions</th>
+              <th>What it is for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Legacy Fabric</td><td>1.3 to 1.13.2</td><td>Fabric for versions before 1.14. Mostly small, client-side mods.</td></tr>
+            <tr><td>Ornithe</td><td>Many old versions, from Alpha and Beta to 1.14</td><td>Fabric-style modding for old versions, with shared mappings across them.</td></tr>
+            <tr><td>Babric and StationAPI</td><td>Beta 1.7.3</td><td>Fabric for Beta 1.7.3, with StationAPI for content mods.</td></tr>
+            <tr><td>Risugami's ModLoader</td><td>Alpha to 1.6.2</td><td>The original loader. Use it only for mods that require it.</td></tr>
+            <tr><td>LiteLoader</td><td>1.5.2 to 1.12.2</td><td>Lightweight client mods (VoxelMap, early Litematica). Dead.</td></tr>
+            <tr><td>Rift</td><td>1.13</td><td>A stopgap while Forge was being ported to 1.13. Dead.</td></tr>
+            <tr><td>Sinytra Connector</td><td>Forge 1.20.1, NeoForge 1.21.1, NeoForge 26.1.2 (beta)</td><td>Not a loader: it runs Fabric mods on Forge or NeoForge. Needs Forgified Fabric API in place of Fabric API.</td></tr>
+            <tr><td>Architectury</td><td>Most versions from 1.16 on</td><td>Not a loader: a library some mods use to ship for several loaders at once. Install it when a mod lists it as a dependency.</td></tr>
+            <tr><td>Paper, Spigot, Purpur</td><td>Servers only</td><td>Server software for plugins, not mods. Players join with an unmodified game. See <a href="server-setup.html">Setting up a server</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="note warn">
-        <strong>Verify before publishing:</strong> loader and version support against official sources.
+        <strong>Checked December 2026.</strong> Loader support changes quickly. Before you build a pack, check
+        mod pages on Modrinth or CurseForge for your exact version and loader.
       </div>
     </main>
   </div>

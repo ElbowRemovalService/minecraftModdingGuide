@@ -23,6 +23,10 @@
   --code:    #262e2a;  /* code background */
   --bad:     #e07a6f;  /* broken / error accent */
 
+  /* Page widths: the whole site, and the line length for running text */
+  --site-width: 110rem;
+  --text-width: 46rem;
+
   /* Inventory-slot tiles and buttons */
   --slot:    #2a322e;
   --slot-hi: #414c45;  /* light bevel edge */
@@ -139,7 +143,7 @@ header.top nav a:hover {
 .layout {
   display: grid;
   grid-template-columns: 15rem minmax(0, 1fr);
-  max-width: 68rem;
+  max-width: var(--site-width);
   margin: 0 auto;
 }
 
@@ -160,6 +164,12 @@ aside.side ul {
   list-style: none;
 }
 
+/* Nested pages, e.g. per-version lists under "Deprecated and broken mods" */
+aside.side ul ul {
+  margin: 0 0 0.2rem 0.85rem;
+  font-size: 0.9rem;
+}
+
 aside.side a {
   display: block;
   padding: 0.2rem 0;
@@ -176,8 +186,16 @@ aside.side a[aria-current] {
 }
 
 main {
-  max-width: 46rem;
   padding: 2rem 1.75rem 4rem;
+}
+
+/* Tables and grids use the full width; running text stays readable */
+main > p,
+main > ul,
+main > ol,
+main > pre,
+main > .note {
+  max-width: var(--text-width);
 }
 
 
@@ -268,7 +286,7 @@ th {
 /* 7. Home page
    -------------------------------------------------------------------------- */
 .hero {
-  max-width: 68rem;
+  max-width: var(--site-width);
   margin: 0 auto;
   padding: 2.5rem 1.25rem 1rem;
 }
@@ -278,7 +296,7 @@ th {
 }
 
 .sect {
-  max-width: 68rem;
+  max-width: var(--site-width);
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -390,6 +408,33 @@ th {
 .badge-deprecated { color: var(--dirt); }
 .badge-obsolete   { color: var(--mute); }
 .badge-broken     { color: var(--bad); }
+
+/* Loader-by-version matrix (subpages/loaders.html)
+   .pick = recommended loader, .skip = no reason to use it here,
+   .era = full-width row that groups versions */
+table.matrix {
+  min-width: 1150px;
+  font-size: 0.9rem;
+}
+
+table.matrix th[scope="row"] {
+  white-space: nowrap;
+}
+
+table.matrix tr.era th {
+  background: var(--code);
+  color: var(--grass);
+}
+
+.pick {
+  color: var(--grass);
+  font-weight: 700;
+}
+
+.skip {
+  color: var(--mute);
+  text-decoration: line-through;
+}
 
 /* 9. Footer
    -------------------------------------------------------------------------- */

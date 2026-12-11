@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quilt | Minecraft Mods User Guide</title>
+  <title>Quilt: why not to use it | Minecraft Mods User Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
@@ -53,7 +53,17 @@
         <ul>
           <li><a href="mods.html">Where to get mods</a></li>
           <li><a href="mod-index.html">Compatibility search</a></li>
-          <li><a href="deprecated-mods.html">Deprecated and broken mods</a></li>
+          <li><a href="deprecated-mods.html">Deprecated and broken mods</a>
+            <ul>
+              <li><a href="deprecated-1-21.html">1.21.x</a></li>
+              <li><a href="deprecated-1-20.html">1.20.x</a></li>
+              <li><a href="deprecated-1-19.html">1.19.x</a></li>
+              <li><a href="deprecated-1-18.html">1.18.x</a></li>
+              <li><a href="deprecated-1-16-5.html">1.16.5</a></li>
+              <li><a href="deprecated-1-12-2.html">1.12.2</a></li>
+              <li><a href="deprecated-1-7-10.html">1.7.10</a></li>
+            </ul>
+          </li>
           <li><a href="modpacks.html">Major modpacks</a></li>
           <li><a href="troubleshooting.html">Crashes and fixes</a></li>
         </ul>
@@ -76,32 +86,44 @@
     </aside>
     <main>
       <h1>Quilt</h1>
-      <p class="lede">One-sentence summary of Quilt.</p>
+      <p class="lede">Quilt is a fork of Fabric. Today there is no good reason to choose it over Fabric.</p>
 
-      <h2>Overview</h2>
-      <p>What it is, where it came from, and who it is for.</p>
+      <h2>What it is</h2>
+      <p>
+        Quilt split off from Fabric in 2021 and released its loader in 2022 (for 1.18.2).
+        It was meant to be a community-run Fabric with its own set of libraries,
+        Quilt Standard Libraries (QSL). Quilt also runs most Fabric mods through
+        Quilted Fabric API, a version of Fabric API built on top of QSL.
+      </p>
 
-      <h2>Supported versions</h2>
-      <p>Content to come.</p>
-
-      <h2>When to choose it</h2>
+      <h2>Why not to use it</h2>
       <ul>
-        <li>Exclusive mods</li>
-        <li>Performance</li>
-        <li>Usability</li>
+        <li><strong>It has no mods of its own worth having.</strong> Nearly every mod that works on Quilt is a Fabric mod. The few Quilt-only mods are small and niche.</li>
+        <li><strong>Its libraries are no longer updated.</strong> Quilt stopped updating QSL, Quilted Fabric API and Quilt Kotlin Libraries for Minecraft 26.1 and later. The loader still gets updates, but it now relies on Fabric's own API.</li>
+        <li><strong>Not every Fabric mod works.</strong> Most do, but some break or behave differently. Mod authors test on Fabric, not Quilt.</li>
+        <li><strong>Support is shrinking.</strong> Fewer mod pages list Quilt, and some launchers have dropped it.</li>
+        <li><strong>There is no performance gain.</strong> The performance mods (Sodium, Lithium, Iris) are Fabric mods, and they run at least as well on Fabric itself.</li>
       </ul>
 
-      <h2>When to avoid it</h2>
-      <p>Content to come.</p>
+      <div class="note">
+        <strong>Use <a href="fabric.html">Fabric</a> instead.</strong> It runs the same mods with fewer
+        surprises, on every version Quilt supports and more.
+      </div>
 
-      <h2>Notable mods</h2>
-      <p>Content to come.</p>
+      <h2>The one exception</h2>
+      <p>
+        If a mod or modpack you want requires Quilt, use Quilt for that instance.
+        Check the mod's page: a mod that lists only Quilt (not Fabric) needs it.
+      </p>
 
-      <h2>Installing it</h2>
-      <p>Steps for Prism Launcher, then other launchers.</p>
-
-      <h2>Links</h2>
-      <p>Official site and documentation.</p>
+      <h2>Moving an instance from Quilt to Fabric</h2>
+      <ol>
+        <li>Back up the instance folder, especially <code>saves</code> and <code>config</code>.</li>
+        <li>In your launcher, change the instance's loader from Quilt to Fabric. In Prism Launcher: <strong>Edit</strong>, then <strong>Version</strong>, remove Quilt Loader, then <strong>Install Loader</strong> and pick Fabric.</li>
+        <li>In the <code>mods</code> folder, replace Quilted Fabric API (QFAPI) with Fabric API for the same Minecraft version.</li>
+        <li>Remove any Quilt-only mods. You can spot them by opening the jar as a zip: they contain <code>quilt.mod.json</code> but no <code>fabric.mod.json</code>.</li>
+        <li>Launch the game. If it crashes, see <a href="troubleshooting.html">Crashes and fixes</a>.</li>
+      </ol>
     </main>
   </div>
 
