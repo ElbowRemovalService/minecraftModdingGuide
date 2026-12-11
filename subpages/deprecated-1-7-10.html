@@ -199,7 +199,7 @@
             <tr>
               <td>ProjectE + Fisk's Superheroes</td>
               <td>The step assist from Fisk's super speed stops working. ProjectE resets the player's step height for its own step-assist gear.</td>
-              <td>No known fix. Accept it, or drop one of the two mods.</td>
+              <td>Temporary fix: <a href="../downloads/fiskaddon-0.1.0.jar" download>Fisk Addon 0.1.0</a> (see the warning below the table)</td>
               <td>ProjectE PE1.10.1, Fisk's Superheroes 2.4.0</td>
             </tr>
             <tr>
@@ -234,6 +234,19 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="note warn" id="fisk-addon">
+        <strong>Fisk Addon is entirely vibecoded.</strong> It was written by an AI and has not been reviewed
+        or tested beyond one modpack. It is a stopgap until there is a proper fix, so use it at your own risk.
+        It makes ProjectE treat Fisk's super speed as step assist, so you can step up full blocks while
+        speeding. That is all it changes.
+        <ul>
+          <li>Tested with Fisk's Superheroes 2.4.0 and ProjectE PE1.10.1.</li>
+          <li>Needs <a href="https://github.com/LegacyModdingMC/UniMixins">UniMixins</a>.</li>
+          <li>Install it on the server as well as the client.</li>
+          <li>SHA-256: <code>8ed808ad0029acc4ee52a1e51f10d0d99bdec93f3d62b7f8452e22bc7a5728b7</code></li>
+        </ul>
       </div>
 
       <h2>Performance mods</h2>
@@ -687,6 +700,11 @@
               <td>Fisk's Superheroes</td>
               <td>Fisk's needs the Nashorn JavaScript engine, which was removed from Java 15 and newer</td>
               <td>Fix Fisk and Nashorn</td>
+            </tr>
+            <tr>
+              <td>Fisk's Superheroes and ProjectE</td>
+              <td>ProjectE turns off the step assist that comes with super speed</td>
+              <td><a href="../downloads/fiskaddon-0.1.0.jar" download>Fisk Addon 0.1.0</a> (temporary and vibecoded; see <a href="#fisk-addon">the warning</a>)</td>
             </tr>
             <tr>
               <td>Aether II</td>
