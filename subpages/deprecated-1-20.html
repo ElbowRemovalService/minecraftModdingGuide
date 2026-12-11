@@ -86,13 +86,21 @@
     </aside>
     <main>
       <h1>Deprecated and broken mods: 1.20.x</h1>
-      <p class="lede">What to remove or replace before building a 1.20.x modpack (mostly 1.20.1 on Forge and Fabric).</p>
+      <p class="lede">What to remove, replace, or add before building a 1.20.x modpack (mostly 1.20.1, on Forge or Fabric).</p>
+
+      <div class="note">
+        <strong>About this page:</strong> it follows the layout of Cleanroom's <a href="https://cleanroommc.com/wiki/end-user-guide/preparing-your-modpack">Preparing Your Modpack</a> list for 1.12.2. For the loader itself, see <a href="cleanroom.html">Cleanroom</a>.
+      </div>
 
       <h2>Overview</h2>
-      <p>Content to come. See <a href="deprecated-mods.html">Deprecated and broken mods</a> for what the status labels mean.</p>
+      <p>Most 1.20.x modpacks use 1.20.1. Use <strong>Forge</strong> for 1.20.1: NeoForge split from Forge around then, but nearly all 1.20.1 mods target Forge. On Fabric, use the official Sodium, Lithium and Iris. On Forge, use their ports (Embeddium, Oculus, Canary or Radium).</p>
+      <p>See <a href="deprecated-mods.html">Deprecated and broken mods</a> for what the status labels mean.</p>
+      <div class="note warn">
+        <strong>Security:</strong> in June 2023 the fractureiser malware was uploaded to CurseForge and Bukkit inside copies of real mods and modpacks. If any of your mod files were downloaded around then, check them with <a href="https://support.curseforge.com/en/support/solutions/articles/9000228509-june-2023-infected-mods-detection-tool/">CurseForge's detection tool</a>.
+      </div>
 
       <h2>Incompatible and problematic mods</h2>
-      <p>Mods that crash, conflict with each other, or cause visual or gameplay bugs.</p>
+      <p>Mods that crash, conflict with each other, or cause bugs.</p>
       <div class="tablewrap">
         <table>
           <thead>
@@ -100,71 +108,119 @@
               <th>Mod(s)</th>
               <th>Problem</th>
               <th>Fix</th>
-              <th>Mod versions tested</th>
+              <th>Loader</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
-              <td></td>
+              <td>Embeddium + OptiFine, Rubidium or Magnesium</td>
+              <td>All of them replace the renderer</td>
+              <td>Use Embeddium only</td>
+              <td>Forge</td>
             </tr>
             <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
-              <td></td>
+              <td>Better Biome Blend + Sodium (or a Sodium fork)</td>
+              <td>Sodium already has its own biome blending, and the two conflict</td>
+              <td>Remove Better Biome Blend</td>
+              <td>Fabric, Forge</td>
+            </tr>
+            <tr>
+              <td>VulkanMod + Sodium</td>
+              <td>Both replace the renderer. Only one rendering engine can run at a time.</td>
+              <td>Pick one; Sodium has far wider mod support</td>
+              <td>Fabric</td>
+            </tr>
+            <tr>
+              <td>Canvas Renderer + Sodium</td>
+              <td>Both replace the renderer</td>
+              <td>Pick one. Canvas is in extended beta and stops at 1.20.2.</td>
+              <td>Fabric</td>
+            </tr>
+            <tr>
+              <td>DashLoader + ModernFix</td>
+              <td>Conflict</td>
+              <td>Use ModernFix</td>
+              <td>Fabric</td>
+            </tr>
+            <tr>
+              <td>Ksyxis</td>
+              <td>Speeds up world loading in an unsafe way; incompatible with some mods</td>
+              <td>Use Fastload</td>
+              <td>Fabric, Forge</td>
+            </tr>
+            <tr>
+              <td>Fastload + ForceCloseLoadingScreen</td>
+              <td>Conflict</td>
+              <td>Use one</td>
+              <td>Fabric, Forge</td>
+            </tr>
+            <tr>
+              <td>Methane + Starlight or Phosphor</td>
+              <td>Conflict</td>
+              <td>Use one</td>
+              <td>Fabric</td>
+            </tr>
+            <tr>
+              <td>Very Many Players + Better FPS – Render Distance</td>
+              <td>Conflict</td>
+              <td>Use one</td>
+              <td>Fabric</td>
+            </tr>
+            <tr>
+              <td>Dynamic View + APTweaks</td>
+              <td>Conflict</td>
+              <td>Use one</td>
+              <td>Forge</td>
+            </tr>
+            <tr>
+              <td>Canary + Apotheosis</td>
+              <td>Conflict</td>
+              <td>Use Radium instead of Canary, or drop one</td>
+              <td>Forge</td>
+            </tr>
+            <tr>
+              <td>Create 6 + older Create add-ons</td>
+              <td>Create 6.0 changed its code for add-ons, so add-ons made for Create 0.5 crash or don't load</td>
+              <td>Use only add-ons that list Create 6 support, or stay on Create 0.5.x for the whole pack</td>
+              <td>Forge, NeoForge, Fabric</td>
+            </tr>
+            <tr>
+              <td>Sinytra Connector (Fabric mods on Forge/NeoForge)</td>
+              <td>Beta: many Fabric mods don't work, or break other mods</td>
+              <td>Prefer native Forge/NeoForge versions. Test every Fabric mod you add through it.</td>
+              <td>Forge, NeoForge</td>
+            </tr>
+            <tr>
+              <td>Let Me Despawn</td>
+              <td>Changes vanilla despawning rules for performance</td>
+              <td>Only use it if you accept the gameplay change</td>
+              <td>All</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <h2>Performance mods</h2>
-      <p>The recommended set of performance and memory mods for this version.</p>
       <ul>
-        <li>Content to come.</li>
+        <li><strong>Fabric:</strong> Sodium, Lithium, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling, Dynamic FPS, Krypton.</li>
+        <li><strong>Forge:</strong> Embeddium, FerriteCore, ModernFix, Entity Culling, Canary or Radium (Lithium ports; Canary conflicts with Apotheosis), Krypton Reforged.</li>
+        <li>Starlight and Phosphor are not needed: the vanilla lighting engine was improved in 1.20.</li>
       </ul>
 
       <h2>Rendering mods</h2>
-      <p>Renderer replacements and shader loaders, and which ones can be used together.</p>
       <ul>
-        <li>Content to come.</li>
+        <li><strong>Fabric:</strong> Sodium, with Iris for shaders. Add Indium if you use mods that need the Fabric Rendering API.</li>
+        <li><strong>Forge:</strong> Embeddium, with Oculus for shaders. Use the Oculus version that matches your Embeddium.</li>
+        <li>OptiFine still runs on Forge 1.20.1, but it conflicts with Embeddium and many other mods. Avoid it.</li>
       </ul>
 
       <h2>Superseded mods</h2>
       <div class="note">
-        <strong>Note:</strong> superseded mods are not always broken. There is simply a better-maintained
-        fork or replacement. Forks not listed here may add bugs of their own.
+        <strong>Note:</strong> superseded mods are not always broken. There is simply a better-maintained fork or replacement. Forks not listed here may add bugs of their own.
       </div>
 
       <h3>Library mods</h3>
-      <div class="tablewrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Mod</th>
-              <th>Status</th>
-              <th>Why</th>
-              <th>Use instead</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
-              <td></td>
-            </tr>
-            <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
-              <td></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p>Nothing confirmed for this version yet.</p>
 
       <h3>Content mods</h3>
       <div class="tablewrap">
@@ -179,16 +235,10 @@
           </thead>
           <tbody>
             <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
-              <td></td>
-            </tr>
-            <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
-              <td></td>
+              <td>Create add-ons built for Create 0.5</td>
+              <td>Broken</td>
+              <td>Don't work with Create 6</td>
+              <td>An updated version of the add-on, or Create 0.5.x for the whole pack</td>
             </tr>
           </tbody>
         </table>
@@ -207,48 +257,53 @@
           </thead>
           <tbody>
             <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
-              <td></td>
+              <td>Rubidium</td>
+              <td>Deprecated</td>
+              <td>Unofficial Sodium port for Forge, last updated about three years ago</td>
+              <td>Embeddium (a maintained fork of Rubidium)</td>
             </tr>
             <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
-              <td></td>
+              <td>Magnesium</td>
+              <td>Deprecated</td>
+              <td>Abandoned Sodium port; its CurseForge page has been removed</td>
+              <td>Embeddium</td>
+            </tr>
+            <tr>
+              <td>Phosphor, Starlight</td>
+              <td>Obsolete</td>
+              <td>Vanilla's lighting engine was improved in 1.20, so these mods are no longer needed (Phosphor's own page says so)</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>LazyDFU</td>
+              <td>Obsolete</td>
+              <td>Mojang fixed the problem in 1.19.4</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>Smooth Boot</td>
+              <td>Obsolete</td>
+              <td>Mojang fixed the problem in 1.19.4</td>
+              <td>Remove</td>
+            </tr>
+            <tr>
+              <td>OptiFine + OptiFabric</td>
+              <td>Deprecated</td>
+              <td>Closed source; conflicts with most performance mods. OptiFabric was last updated in January 2024.</td>
+              <td>Sodium + Iris</td>
+            </tr>
+            <tr>
+              <td>OptiFine</td>
+              <td>Deprecated</td>
+              <td>Closed source; conflicts with Embeddium and many other mods</td>
+              <td>Embeddium + Oculus</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <h3>Quality-of-life mods</h3>
-      <div class="tablewrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Mod</th>
-              <th>Status</th>
-              <th>Why</th>
-              <th>Use instead</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
-              <td></td>
-            </tr>
-            <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
-              <td></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p>Nothing confirmed for this version yet.</p>
 
       <h2>Worth adding</h2>
       <p>Fix or add-on mods to install alongside certain mods.</p>
@@ -263,21 +318,25 @@
           </thead>
           <tbody>
             <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
+              <td>Mods that use the Fabric Rendering API (Continuity, many Create add-ons and others) with Sodium 0.5 or older</td>
+              <td>Sodium only supports that API from 0.6 onward</td>
+              <td>Indium</td>
             </tr>
             <tr>
-              <td>Mod name</td>
-              <td></td>
-              <td></td>
+              <td>Sodium</td>
+              <td>More video settings</td>
+              <td>Sodium Extra (Fabric)</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <h2>Sources</h2>
-      <p>Content to come.</p>
+      <ul>
+        <li><a href="https://github.com/NordicGamerFE/usefulmods">UsefulMods (NordicGamerFE)</a> and <a href="https://github.com/TheUsefulLists/UsefulMods">UsefulMods (TheUsefulLists)</a>: performance lists with known incompatibilities</li>
+        <li><a href="https://optifine.alternatives.lambdaurora.dev/">OptiFine Alternatives</a> (LambdAurora)</li>
+        <li>The Modrinth pages of the mods named, for their own deprecation notices (Phosphor, Starlight, LazyDFU, Smooth Boot, Indium, Hydrogen)</li>
+      </ul>
     </main>
   </div>
 
